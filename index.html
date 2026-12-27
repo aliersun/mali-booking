@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>馬利酋長｜獨享空間預約</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3ead9; --card: #fbf6ec; --ink: #3b2f25; --muted: #8a7764;
+    --line: #dccbb0; --accent: #b8572f; --accent-soft: #f1dccb; --ok: #4f7a4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 16px; line-height: 1.6;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 24px 18px 64px; }
+  h1, h2, .hand { font-family: "Iansui", "Noto Sans TC", serif; font-weight: 400; }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .info {
+    background: var(--card); border: 1.5px dashed var(--line); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 22px; font-size: 15px;
+  }
+  .info div { display: flex; gap: 8px; }
+  .info b { min-width: 4.5em; color: var(--muted); font-weight: 500; }
+  .info a { color: var(--accent); }
+  .notes { list-style: none; margin: 10px 0 0; padding: 10px 0 0; border-top: 1.5px dashed var(--line); }
+  .notes li { margin: 2px 0; }
+  .notes b { color: var(--accent); min-width: 0; }
+  .radios { display: flex; gap: 8px; }
+  .radios label { flex: 1; margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1.5px solid var(--line); background: var(--card); border-radius: 10px; padding: 10px; color: var(--ink); cursor: pointer; font-size: 15px; }
+  .radios input { width: auto; margin: 0; accent-color: var(--accent); }
+  .radios label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  section { margin-bottom: 26px; }
+  h2 { font-size: 21px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .num {
+    display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--ink); color: var(--card); font-size: 14px; font-family: "Noto Sans TC";
+  }
+  .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .chip {
+    border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 12px; padding: 10px 6px; font: inherit; font-size: 15px; cursor: pointer;
+    text-align: center; line-height: 1.3;
+  }
+  .chip small { display: block; color: var(--muted); font-size: 12px; }
+  .chip:hover:not(:disabled) { border-color: var(--accent); }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: var(--card); }
+  .chip.on small { color: #d9ccb8; }
+  .chip:disabled { opacity: .38; cursor: not-allowed; text-decoration: line-through; }
+  .hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  .summary {
+    background: var(--accent-soft); border-radius: 14px; padding: 14px 16px;
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px;
+  }
+  .summary .price { font-family: "Iansui"; font-size: 28px; color: var(--accent); }
+  label { display: block; font-size: 14px; color: var(--muted); margin: 12px 0 4px; }
+  input, select, textarea {
+    width: 100%; font: inherit; color: var(--ink); background: var(--card);
+    border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button.main {
+    width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 14px;
+    background: var(--accent); color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+  }
+  button.main:disabled { opacity: .5; cursor: wait; }
+  .err { color: #a3361b; font-size: 14px; margin-top: 10px; min-height: 1em; }
+  .hidden { display: none; }
+  .done { text-align: center; padding: 30px 10px; }
+  .done .big { font-family: "Iansui"; font-size: 30px; margin: 10px 0; }
+  .done .card { background: var(--card); border-radius: 14px; padding: 16px; text-align: left; margin: 18px 0; }
+  .paw { font-size: 42px; }
+  .loading { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <h1>馬利酋長｜獨享空間預約</h1>
+  <p class="sub">整個空間只屬於你和毛孩，讓敏感狗也能放心玩</p>
+
+  <div class="info">
+    <div><b>費用</b><span>1 小時 $290<br>2 小時 $500<br>第三小時起每小時 $190</span></div>
+    <div><b>人數上限</b><span>6 位大人＆5 隻毛孩（最舒適）</span></div>
+    <div><b>線上預約</b><span>週日 10:00–20:00</span></div>
+    <div><b>平日</b><span>請 <a id="lineLink" href="#" target="_blank" rel="noopener">私訊 LINE</a> 詢問</span></div>
+    <ul class="notes">
+      <li>🛍️ <b>店內消費可折抵包場費</b></li>
+      <li>📋 <b>入場請務必遵守店內規範</b></li>
+    </ul>
+  </div>
+
+  <div id="flow">
+    <section>
+      <h2><span class="num">1</span>選日期</h2>
+      <div class="chips" id="dates"></div>
+    </section>
+
+    <section id="secTime" class="hidden">
+      <h2><span class="num">2</span>開始時間</h2>
+      <div class="chips" id="times"></div>
+      <p class="hint" id="timeHint"></p>
+    </section>
+
+    <section id="secHours" class="hidden">
+      <h2><span class="num">3</span>要待多久</h2>
+      <div class="chips" id="hours"></div>
+    </section>
+
+    <div class="summary hidden" id="summary">
+      <div><div class="hand" id="sumText" style="font-size:18px"></div><div class="hint" id="sumSub" style="margin:0"></div></div>
+      <div class="price" id="sumPrice"></div>
+    </div>
+
+    <section id="secForm" class="hidden">
+      <h2><span class="num">4</span>聯絡資料</h2>
+      <form id="form" novalidate>
+        <label for="name">姓名 *</label>
+        <input id="name" required maxlength="40" autocomplete="name">
+        <label for="phone">手機 *</label>
+        <input id="phone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="0912345678">
+        <label for="lineName">LINE 名稱（方便聯絡）</label>
+        <input id="lineName" maxlength="40">
+        <label for="email">Email（填寫會收到預約確認信）</label>
+        <input id="email" type="email" maxlength="80" autocomplete="email" inputmode="email">
+        <div class="row">
+          <div>
+            <label for="adults">大人</label>
+            <select id="adults"></select>
+          </div>
+          <div>
+            <label for="dogs">毛孩</label>
+            <select id="dogs"></select>
+          </div>
+        </div>
+        <label>是否需要 B1 停車位？</label>
+        <div class="radios">
+          <label><input type="radio" name="parking" value="yes"> 需要</label>
+          <label><input type="radio" name="parking" value="no" checked> 不需要</label>
+        </div>
+        <label for="dogInfo">毛孩資料（名字、品種、個性）</label>
+        <input id="dogInfo" maxlength="200" placeholder="例：豆豆／柴犬／比較怕生">
+        <label for="note">備註</label>
+        <textarea id="note" rows="3" maxlength="300"></textarea>
+        <button class="main" type="submit" id="submit">確認預約</button>
+        <div class="err" id="err"></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="done hidden" id="done">
+    <div class="paw">🐾</div>
+    <div class="big">預約成功！</div>
+    <p>時段已經幫你保留了</p>
+    <p class="hint" id="doneMail"></p>
+    <div class="card" id="doneCard"></div>
+    <p class="hint">入場請務必遵守店內規範<br>如需更改或取消，請 <a id="lineLink2" href="#" target="_blank" rel="noopener" style="color:var(--accent)">私訊 LINE</a></p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  const API = window.BOOKING_API;
+  const MAX_ADULTS = 6, MAX_DOGS = 5, OPEN_DAYS = [0], DAYS_AHEAD = 60;
+  const PRICE = h => h === 1 ? 290 : 500 + 190 * (h - 2);
+  const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+  const $ = id => document.getElementById(id);
+  const state = { date: null, slots: [], start: null, hours: null };
+
+  $('lineLink').href = $('lineLink2').href = window.LINE_URL;
+  for (let i = 1; i <= MAX_ADULTS; i++) $('adults').add(new Option(`${i} 位`, i));
+  for (let i = 0; i <= MAX_DOGS; i++) $('dogs').add(new Option(`${i} 隻`, i));
+  $('adults').value = 2; $('dogs').value = 1;
+
+  const pad = n => String(n).padStart(2, '0');
+  const hh = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; // m = 從 00:00 起算的分鐘
+  // 以台灣時間計算日期
+  const taipeiToday = () => new Date(Date.now() + 8 * 3600000);
+  const fmt = d => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+  const label = s => { const [, m, d] = s.split('-'); return `${+m}/${+d}`; };
+
+  function renderDates() {
+    const box = $('dates'); box.innerHTML = '';
+    const t = taipeiToday();
+    for (let i = 0; i <= DAYS_AHEAD; i++) {
+      const d = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() + i));
+      if (!OPEN_DAYS.includes(d.getUTCDay())) continue;
+      const s = fmt(d);
+      const b = document.createElement('button');
+      b.className = 'chip'; b.type = 'button';
+      b.innerHTML = `${label(s)}<small>週${WEEK[d.getUTCDay()]}</small>`;
+      b.onclick = () => pickDate(s, b);
+      box.appendChild(b);
+    }
+  }
+
+  function setOn(container, btn) {
+    container.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    btn.classList.add('on');
+  }
+
+  async function pickDate(s, btn) {
+    setOn($('dates'), btn);
+    Object.assign(state, { date: s, start: null, hours: null });
+    hide('secHours', 'summary', 'secForm'); show('secTime');
+    $('times').innerHTML = '<span class="loading">查詢空檔中…</span>'; $('timeHint').textContent = '';
+    try {
+      const r = await fetch(`${API}?date=${s}`);
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error);
+      if (state.date !== s) return;
+      state.slots = data.slots;
+      renderTimes();
+    } catch (e) {
+      $('times').innerHTML = `<span class="err">${e.message || '查詢失敗，請稍後再試'}</span>`;
+    }
+  }
+
+  // 每個開始時間可預約的最多時數由後端算好（已扣掉別人的預約、打掃 30 分鐘、午休）
+  function renderTimes() {
+    const box = $('times'); box.innerHTML = '';
+    let any = false;
+    state.slots.forEach(sl => {
+      const ok = sl.maxHours >= 1;
+      const b = document.createElement('button');
+      b.className = 'chip'; b.type = 'button'; b.textContent = hh(sl.start);
+      b.disabled = !ok; if (ok) any = true;
+      b.onclick = () => pickStart(sl, b);
+      box.appendChild(b);
+    });
+    $('timeHint').textContent = any
+      ? '劃掉的時間已經有人預約'
+      : '這天沒有可預約的時段，換一天看看吧';
+  }
+
+  function pickStart(sl, btn) {
+    setOn($('times'), btn);
+    Object.assign(state, { start: sl.start, hours: null });
+    hide('summary', 'secForm'); show('secHours');
+    const box = $('hours'); box.innerHTML = '';
+    for (let n = 1; n <= sl.maxHours; n++) {
+      const b = document.createElement('button');
+      b.className = 'chip'; b.type = 'button';
+      b.innerHTML = `${n} 小時<small>到 ${hh(sl.start + n * 60)}｜$${PRICE(n)}</small>`;
+      b.onclick = () => pickHours(n, b);
+      box.appendChild(b);
+    }
+  }
+
+  function pickHours(n, btn) {
+    setOn($('hours'), btn);
+    state.hours = n;
+    $('sumText').textContent = `${label(state.date)}（日）${hh(state.start)}–${hh(state.start + n * 60)}`;
+    $('sumSub').textContent = `共 ${n} 小時`;
+    $('sumPrice').textContent = `$${PRICE(n)}`;
+    show('summary', 'secForm');
+    $('summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('form').onsubmit = async ev => {
+    ev.preventDefault();
+    $('err').textContent = '';
+    const name = $('name').value.trim(), phone = $('phone').value.trim();
+    if (!name) return ($('err').textContent = '請填寫姓名');
+    if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) return ($('err').textContent = '請填寫正確的手機號碼');
+    const email = $('email').value.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return ($('err').textContent = 'Email 格式不正確');
+    const parking = document.querySelector('input[name=parking]:checked').value === 'yes';
+    $('submit').disabled = true; $('submit').textContent = '送出中…';
+    try {
+      const r = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'book', date: state.date, startMin: state.start, hours: state.hours,
+          name, phone, email, parking, lineName: $('lineName').value, adults: +$('adults').value, dogs: +$('dogs').value,
+          dogInfo: $('dogInfo').value, note: $('note').value,
+        }),
+      });
+      const data = await r.json();
+      if (!r.ok) {
+        $('err').textContent = data.error || '預約失敗，請稍後再試';
+        if (r.status === 409) {
+          const btn = [...$('dates').children].find(c => c.classList.contains('on'));
+          if (btn) pickDate(state.date, btn);
+        }
+        return;
+      }
+      $('doneCard').innerHTML = `
+        <div><b>日期</b>　${label(state.date)}（日）</div>
+        <div><b>時間</b>　${hh(state.start)}–${hh(state.start + state.hours * 60)}</div>
+        <div><b>人數</b>　${$('adults').value} 位大人、${$('dogs').value} 隻毛孩</div>
+        <div><b>停車</b>　${parking ? '需要 B1 停車位' : '不需要停車位'}</div>
+        <div><b>費用</b>　$${data.booking.price}（店內消費可折抵）</div>`;
+      $('doneMail').textContent = email ? `確認信已寄到 ${email}` : '';
+      hide('flow'); show('done'); window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      $('err').textContent = '網路連線有問題，請稍後再試';
+    } finally {
+      $('submit').disabled = false; $('submit').textContent = '確認預約';
+    }
+  };
+
+  function show(...ids) { ids.forEach(i => $(i).classList.remove('hidden')); }
+  function hide(...ids) { ids.forEach(i => $(i).classList.add('hidden')); }
+  renderDates();
+})();
+</script>
+</body>
+</html>

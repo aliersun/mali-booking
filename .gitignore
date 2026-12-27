@@ -1,0 +1,5 @@
+# 絕對不要上傳的東西
+*.json
+.env
+.env.*
+.DS_Store
