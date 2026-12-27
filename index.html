@@ -18,6 +18,22 @@
   }
   .wrap { max-width: 520px; margin: 0 auto; padding: 24px 18px 64px; }
   h1, h2, .hand { font-family: "Noto Sans TC", system-ui, sans-serif; font-weight: 700; letter-spacing: -.01em; }
+  .hero { margin: 0 0 16px; }
+  .hero-track {
+    display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; border-radius: 16px;
+  }
+  .hero-track::-webkit-scrollbar { display: none; }
+  .hero-track img {
+    flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    border-radius: 16px; display: block; scroll-snap-align: center; background: var(--line);
+  }
+  .hero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+  .hero-dots i {
+    width: 6px; height: 6px; border-radius: 3px; background: var(--line);
+    transition: width .2s, background .2s;
+  }
+  .hero-dots i.on { width: 18px; background: var(--accent); }
   h1 { font-size: 26px; margin: 0 0 6px; font-weight: 900; text-align: center; text-wrap: balance; }
   .sub { color: var(--muted); margin: 0 0 20px; text-align: center; font-size: 15px; }
   .info {
@@ -82,6 +98,15 @@
 </head>
 <body>
 <div class="wrap" id="app">
+  <div class="hero">
+    <div class="hero-track" id="heroTrack">
+      <img src="img/1.jpg" alt="馬利酋長店內空間" width="1600" height="900" fetchpriority="high">
+      <img src="img/2.jpg" alt="毛孩玩具區" width="1600" height="900" loading="lazy">
+      <img src="img/3.jpg" alt="毛孩在店內玩耍" width="1600" height="900" loading="lazy">
+      <img src="img/4.jpg" alt="毛孩在懶骨頭上休息" width="1600" height="900" loading="lazy">
+    </div>
+    <div class="hero-dots" id="heroDots"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
   <h1>馬利酋長｜獨享空間預約</h1>
   <p class="sub">整個空間只屬於你和毛孩，讓敏感狗也能放心玩</p>
 
@@ -191,6 +216,17 @@
   const taipeiToday = () => new Date(Date.now() + 8 * 3600000);
   const fmt = d => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
   const label = s => { const [, m, d] = s.split('-'); return `${+m}/${+d}`; };
+
+  // 空間照輪播的位置指示點
+  (() => {
+    const t = $('heroTrack'), dots = $('heroDots');
+    if (!t || !dots) return;
+    const items = [...dots.children];
+    t.addEventListener('scroll', () => {
+      const i = Math.round(t.scrollLeft / t.clientWidth);
+      items.forEach((d, n) => d.classList.toggle('on', n === i));
+    }, { passive: true });
+  })();
 
   function renderDates() {
     const box = $('dates'); box.innerHTML = '';
