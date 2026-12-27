@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>馬利酋長｜獨享空間預約</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f3ead9; --card: #fbf6ec; --ink: #3b2f25; --muted: #8a7764;
-    --line: #dccbb0; --accent: #b8572f; --accent-soft: #f1dccb; --ok: #4f7a4a;
+    --paper: #f5f0e8; --card: #ffffff; --ink: #1a1a1a; --muted: #7a6a58;
+    --line: #e2dcd2; --accent: #e8621a; --accent-soft: #fdebe0; --ok: #2e8b57;
   }
   * { box-sizing: border-box; }
   body {
@@ -17,17 +17,17 @@
     font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 16px; line-height: 1.6;
   }
   .wrap { max-width: 520px; margin: 0 auto; padding: 24px 18px 64px; }
-  h1, h2, .hand { font-family: "Iansui", "Noto Sans TC", serif; font-weight: 400; }
-  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: .02em; }
+  h1, h2, .hand { font-family: "Noto Sans TC", system-ui, sans-serif; font-weight: 700; letter-spacing: -.01em; }
+  h1 { font-size: 30px; margin: 0 0 4px; font-weight: 900; }
   .sub { color: var(--muted); margin: 0 0 20px; }
   .info {
-    background: var(--card); border: 1.5px dashed var(--line); border-radius: 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
     padding: 14px 16px; margin-bottom: 22px; font-size: 15px;
   }
   .info div { display: flex; gap: 8px; }
   .info b { min-width: 4.5em; color: var(--muted); font-weight: 500; }
   .info a { color: var(--accent); }
-  .notes { list-style: none; margin: 10px 0 0; padding: 10px 0 0; border-top: 1.5px dashed var(--line); }
+  .notes { list-style: none; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); }
   .notes li { margin: 2px 0; }
   .notes b { color: var(--accent); min-width: 0; }
   .radios { display: flex; gap: 8px; }
@@ -54,10 +54,10 @@
   .chip:disabled { opacity: .38; cursor: not-allowed; text-decoration: line-through; }
   .hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
   .summary {
-    background: var(--accent-soft); border-radius: 14px; padding: 14px 16px;
+    background: var(--accent-soft); border-radius: 16px; padding: 14px 16px;
     display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px;
   }
-  .summary .price { font-family: "Iansui"; font-size: 28px; color: var(--accent); }
+  .summary .price { font-family: "Space Grotesk", "Noto Sans TC", sans-serif; font-weight: 700; font-size: 28px; color: var(--accent); }
   label { display: block; font-size: 14px; color: var(--muted); margin: 12px 0 4px; }
   input, select, textarea {
     width: 100%; font: inherit; color: var(--ink); background: var(--card);
@@ -66,15 +66,15 @@
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   button.main {
-    width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 14px;
+    width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 16px;
     background: var(--accent); color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
   }
   button.main:disabled { opacity: .5; cursor: wait; }
-  .err { color: #a3361b; font-size: 14px; margin-top: 10px; min-height: 1em; }
+  .err { color: #c2410c; font-size: 14px; margin-top: 10px; min-height: 1em; }
   .hidden { display: none; }
   .done { text-align: center; padding: 30px 10px; }
-  .done .big { font-family: "Iansui"; font-size: 30px; margin: 10px 0; }
-  .done .card { background: var(--card); border-radius: 14px; padding: 16px; text-align: left; margin: 18px 0; }
+  .done .big { font-family: "Space Grotesk", "Noto Sans TC", sans-serif; font-weight: 700; font-size: 30px; margin: 10px 0; }
+  .done .card { background: var(--card); border-radius: 16px; padding: 16px; text-align: left; margin: 18px 0; }
   .paw { font-size: 42px; }
   .loading { color: var(--muted); font-size: 14px; }
 </style>
