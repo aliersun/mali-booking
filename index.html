@@ -128,8 +128,8 @@
         <input id="phone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="0912345678">
         <label for="lineName">LINE 名稱（方便聯絡）</label>
         <input id="lineName" maxlength="40">
-        <label for="email">Email（填寫會收到預約確認信）</label>
-        <input id="email" type="email" maxlength="80" autocomplete="email" inputmode="email">
+        <label for="email">Email *（會寄送預約確認信）</label>
+        <input id="email" required type="email" maxlength="80" autocomplete="email" inputmode="email">
         <div class="row">
           <div>
             <label for="adults">大人</label>
@@ -275,7 +275,8 @@
     if (!name) return ($('err').textContent = '請填寫姓名');
     if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) return ($('err').textContent = '請填寫正確的手機號碼');
     const email = $('email').value.trim();
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return ($('err').textContent = 'Email 格式不正確');
+    if (!email) return ($('err').textContent = '請填寫 Email');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return ($('err').textContent = 'Email 格式不正確');
     const parking = document.querySelector('input[name=parking]:checked').value === 'yes';
     $('submit').disabled = true; $('submit').textContent = '送出中…';
     try {
