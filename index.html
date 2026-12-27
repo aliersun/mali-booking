@@ -205,7 +205,7 @@
 <script>
 (() => {
   const API = window.BOOKING_API;
-  const MAX_ADULTS = 6, MAX_DOGS = 5, OPEN_DAYS = [0];
+  const MAX_ADULTS = 6, MAX_DOGS = 5, OPEN_DAYS = [0], MIN_DAYS = 2;
   const PRICE = h => h === 1 ? 290 : 500 + 190 * (h - 2);
   const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
   const $ = id => document.getElementById(id);
@@ -239,7 +239,7 @@
     const t = taipeiToday();
     // 開放到下個月的最後一天
     const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 2, 0));
-    for (let i = 0; ; i++) {
+    for (let i = MIN_DAYS; ; i++) {   // 至少提前 MIN_DAYS 天
       const d = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() + i));
       if (d > last) break;
       if (!OPEN_DAYS.includes(d.getUTCDay())) continue;
