@@ -20,13 +20,19 @@
   h1, h2, .hand { font-family: "Noto Sans TC", system-ui, sans-serif; font-weight: 700; letter-spacing: -.01em; }
   .hero { margin: 0 0 16px; }
   .hero-track {
-    display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch; border-radius: 16px;
+    display: flex; align-items: flex-start; gap: 8px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .hero-track::-webkit-scrollbar { display: none; }
-  .hero-track img {
-    flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
-    border-radius: 16px; display: block; scroll-snap-align: center; background: var(--line);
+  /* 用 padding-top 撐出 16:9，不依賴 aspect-ratio（iOS／LINE 內建瀏覽器較保險） */
+  .hero-slide {
+    position: relative; flex: 0 0 100%; width: 100%; padding-top: 56.25%;
+    border-radius: 16px; overflow: hidden; background: var(--line);
+    scroll-snap-align: center;
+  }
+  .hero-slide img {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block;
   }
   .hero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
   .hero-dots i {
@@ -100,10 +106,10 @@
 <div class="wrap" id="app">
   <div class="hero">
     <div class="hero-track" id="heroTrack">
-      <img src="img/1.jpg" alt="馬利酋長店內空間" width="1600" height="900" fetchpriority="high">
-      <img src="img/2.jpg" alt="毛孩玩具區" width="1600" height="900" loading="lazy">
-      <img src="img/3.jpg" alt="毛孩在店內玩耍" width="1600" height="900" loading="lazy">
-      <img src="img/4.jpg" alt="毛孩在懶骨頭上休息" width="1600" height="900" loading="lazy">
+      <div class="hero-slide"><img src="img/1.jpg" alt="馬利酋長店內空間" fetchpriority="high"></div>
+      <div class="hero-slide"><img src="img/2.jpg" alt="毛孩玩具區" loading="lazy"></div>
+      <div class="hero-slide"><img src="img/3.jpg" alt="毛孩在店內玩耍" loading="lazy"></div>
+      <div class="hero-slide"><img src="img/4.jpg" alt="毛孩在懶骨頭上休息" loading="lazy"></div>
     </div>
     <div class="hero-dots" id="heroDots"><i class="on"></i><i></i><i></i><i></i></div>
   </div>
