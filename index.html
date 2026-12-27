@@ -165,6 +165,11 @@
   </div>
 </div>
 
+<!-- LINE LIFF：在 LINE 內以滿版開啟。載入失敗或用一般瀏覽器開都不影響預約功能 -->
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+  if (window.liff) liff.init({ liffId: '2012766804-ZSBa37Ex' }).catch(() => {});
+</script>
 <script src="config.js"></script>
 <script>
 (() => {
